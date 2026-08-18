@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Yash Shah , FinOps &amp; RevOps Financial Analyst</title>
+<meta name="description" content="Portfolio of Yash Shah, Financial Analyst specializing in Cloud FinOps, Revenue Operations, FP&amp;A dashboards and forecasting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --pink:#F6C6D9; --pink-d:#E79BB8;
+  --blue:#BFDFF2; --blue-d:#8FC4E5;
+  --mint:#C4E8D6; --mint-d:#93D3B4;
+  --peach:#FBDDC0; --peach-d:#F3BE8C;
+  --lilac:#DCD1F2; --lilac-d:#BCA8E6;
+  --butter:#FBEFC0;
+  --ink:#463F55; --ink-2:#6B637C; --ink-3:#948CA5;
+  --bg:#FFFBF7; --card:#FFFFFF; --line:#EFE7F0;
+  --shadow:0 2px 4px rgba(70,63,85,.04), 0 10px 30px rgba(70,63,85,.07);
+  --shadow-lg:0 8px 20px rgba(70,63,85,.08), 0 24px 60px rgba(70,63,85,.12);
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.6;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* ---------- animated pastel background ---------- */
+.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;filter:blur(70px);opacity:.55}
+.blob{position:absolute;border-radius:50%}
+.b1{width:520px;height:520px;background:var(--pink);top:-140px;left:-120px;animation:drift 26s ease-in-out infinite}
+.b2{width:460px;height:460px;background:var(--blue);top:12%;right:-140px;animation:drift 32s ease-in-out infinite reverse}
+.b3{width:400px;height:400px;background:var(--mint);top:52%;left:-100px;animation:drift 29s ease-in-out infinite}
+.b4{width:380px;height:380px;background:var(--lilac);top:78%;right:-80px;animation:drift 35s ease-in-out infinite reverse}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(70px,50px) scale(1.12)}66%{transform:translate(-50px,80px) scale(.94)}}
+
+/* ---------- nav ---------- */
+nav{
+  position:sticky;top:0;z-index:60;
+  backdrop-filter:blur(14px);background:rgba(255,251,247,.78);
+  border-bottom:1px solid var(--line);
+}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:19px;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.logo i{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--pink-d),var(--lilac-d));display:inline-block}
+.navlinks{display:flex;gap:4px;align-items:center}
+.navlinks a{
+  text-decoration:none;font-size:13.5px;font-weight:500;color:var(--ink-2);
+  padding:8px 13px;border-radius:999px;transition:.22s
+}
+.navlinks a:hover{background:var(--pink);color:var(--ink)}
+.navlinks a.cta{background:var(--ink);color:#fff;font-weight:600}
+.navlinks a.cta:hover{background:var(--lilac-d);color:var(--ink)}
+.burger{display:none;background:none;border:0;font-size:22px;cursor:pointer;color:var(--ink)}
+
+/* ---------- hero ---------- */
+header.hero{padding:78px 0 44px;text-align:center}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+  padding:7px 16px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--ink-2);
+  box-shadow:var(--shadow);margin-bottom:22px
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--mint-d);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+header.hero h1{font-size:clamp(2.5rem,6vw,4.3rem);margin-bottom:8px}
+header.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(120deg,var(--pink-d),var(--lilac-d) 55%,var(--blue-d));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent
+}
+.tagline{font-size:clamp(1rem,2.4vw,1.32rem);color:var(--ink-2);max-width:730px;margin:14px auto 0;font-weight:400}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;
+  font-size:12.5px;font-weight:500;color:var(--ink-2);box-shadow:var(--shadow)
+}
+.hero-btns{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.btn{
+  text-decoration:none;padding:13px 26px;border-radius:999px;font-size:14px;font-weight:600;
+  border:1px solid transparent;cursor:pointer;transition:.24s;display:inline-flex;align-items:center;gap:8px
+}
+.btn-p{background:var(--ink);color:#fff}
+.btn-p:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.btn-s{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-s:hover{background:var(--butter);transform:translateY(-2px)}
+
+/* ---------- KPI strip ---------- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:16px;margin:52px 0 8px}
+.kpi{
+  background:var(--card);border-radius:var(--r);padding:24px 20px;text-align:center;
+  box-shadow:var(--shadow);border:1px solid var(--line);transition:.3s;cursor:default;position:relative;overflow:hidden
+}
+.kpi:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.kpi:nth-child(1)::before{background:var(--pink-d)}
+.kpi:nth-child(2)::before{background:var(--blue-d)}
+.kpi:nth-child(3)::before{background:var(--mint-d)}
+.kpi:nth-child(4)::before{background:var(--peach-d)}
+.kpi:nth-child(5)::before{background:var(--lilac-d)}
+.kpi .n{font-family:'Fraunces',serif;font-size:2.35rem;font-weight:700;line-height:1}
+.kpi .l{font-size:12px;color:var(--ink-3);margin-top:9px;font-weight:500;letter-spacing:.02em}
+
+/* ---------- sections ---------- */
+section{padding:64px 0}
+.shead{margin-bottom:34px}
+.eyebrow{
+  font-size:11.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:9px
+}
+.shead h2{font-size:clamp(1.7rem,3.6vw,2.5rem)}
+.shead p{color:var(--ink-2);max-width:680px;margin-top:11px;font-size:15px}
+
+/* ---------- dashboard tabs ---------- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tab{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 20px;
+  font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:.24s
+}
+.tab:hover{transform:translateY(-2px)}
+.tab.on{color:var(--ink);border-color:transparent;box-shadow:var(--shadow)}
+.tab[data-t="finops"].on{background:var(--blue)}
+.tab[data-t="revops"].on{background:var(--pink)}
+.tab[data-t="media"].on{background:var(--mint)}
+.panel{display:none;animation:fade .45s ease}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:1.55fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:22px 22px 18px;box-shadow:var(--shadow);transition:.3s
+}
+.card:hover{box-shadow:var(--shadow-lg)}
+.card h3{font-size:15.5px;margin-bottom:3px}
+.card .sub{font-size:12.5px;color:var(--ink-3);margin-bottom:16px}
+.cw{position:relative;height:255px}
+.cw.short{height:200px}
+.badge{
+  display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;
+  background:var(--mint);color:#2E6B4E;margin-left:8px;vertical-align:middle
+}
+.badge.warn{background:var(--peach);color:#8A5620}
+
+/* metric rows */
+.mrow{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.mrow:last-child{border:0}
+.mrow b{font-family:'Fraunces',serif;font-size:15px}
+.up{color:#3C8A63;font-weight:600}
+.down{color:#C4696B;font-weight:600}
+
+/* heatmap */
+.hm{display:grid;grid-template-columns:auto repeat(6,1fr);gap:4px;font-size:11px}
+.hm div{padding:7px 4px;text-align:center;border-radius:7px}
+.hm .hl{color:var(--ink-3);font-weight:600;background:none;text-align:right;padding-right:8px}
+.hc{color:#3F3A4D;font-weight:600;transition:.2s;cursor:default}
+.hc:hover{transform:scale(1.12);box-shadow:var(--shadow)}
+
+/* funnel */
+.fn{display:flex;flex-direction:column;gap:9px;padding-top:4px}
+.fbar{border-radius:11px;padding:11px 15px;font-size:12.5px;font-weight:600;color:#413B4F;display:flex;justify-content:space-between;transition:.3s;transform-origin:left}
+.fbar:hover{filter:brightness(.97);transform:scale(1.015)}
+
+/* range slider */
+.ctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;font-size:13px;color:var(--ink-2)}
+input[type=range]{-webkit-appearance:none;height:6px;border-radius:99px;background:var(--lilac);width:180px;outline:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;border-radius:50%;background:#fff;border:3px solid var(--lilac-d);cursor:pointer;box-shadow:var(--shadow)}
+.val{font-family:'Fraunces',serif;font-weight:700;background:var(--butter);padding:3px 12px;border-radius:99px;font-size:13px}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;padding-left:34px}
+.tl::before{content:'';position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--pink-d),var(--blue-d),var(--mint-d),var(--peach-d))}
+.job{position:relative;margin-bottom:16px}
+.job::before{
+  content:'';position:absolute;left:-31px;top:24px;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:3px solid var(--lilac-d);z-index:2
+}
+.jhead{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:19px 22px;
+  cursor:pointer;box-shadow:var(--shadow);transition:.26s;display:flex;justify-content:space-between;gap:16px;align-items:flex-start
+}
+.jhead:hover{transform:translateX(4px);box-shadow:var(--shadow-lg)}
+.jhead h3{font-size:16.5px}
+.jhead .co{font-size:13.5px;color:var(--ink-2);margin-top:3px}
+.jdate{font-size:12.5px;font-weight:600;color:var(--ink-3);white-space:nowrap;text-align:right}
+.caret{font-size:12px;color:var(--ink-3);transition:.3s;margin-left:6px;display:inline-block}
+.job.open .caret{transform:rotate(180deg)}
+.jbody{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.4,0,.2,1)}
+.jbody ul{list-style:none;padding:18px 24px 4px}
+.jbody li{position:relative;padding:0 0 12px 22px;font-size:14px;color:var(--ink-2)}
+.jbody li::before{content:'';position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--pink-d)}
+.jbody li b{color:var(--ink);font-weight:600}
+.jtags{display:flex;gap:7px;flex-wrap:wrap;padding:6px 24px 20px}
+.jtag{font-size:11px;font-weight:600;padding:4px 11px;border-radius:99px;background:var(--blue);color:#2C5570}
+
+/* ---------- skills ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:14px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);transition:.3s}
+.sk:hover{transform:translateY(-3px)}
+.sk.hide{display:none}
+.sk .top{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-bottom:9px}
+.sk .top span:last-child{color:var(--ink-3);font-weight:500;font-size:12px}
+.bar{height:7px;border-radius:99px;background:#F4EFF6;overflow:hidden}
+.fill{height:100%;border-radius:99px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+
+/* ---------- footer ---------- */
+footer{padding:64px 0 44px;text-align:center;border-top:1px solid var(--line);margin-top:30px}
+footer h2{font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:12px}
+footer p{color:var(--ink-2);max-width:560px;margin:0 auto 26px}
+.fnote{margin-top:34px;font-size:12px;color:var(--ink-3)}
+
+.reveal{opacity:0;transform:translateY(26px);transition:.75s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .g2,.g3{grid-template-columns:1fr}
+  .navlinks{
+    display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;
+    background:rgba(255,251,247,.98);padding:14px 20px 20px;border-bottom:1px solid var(--line);gap:6px
+  }
+  .navlinks.open{display:flex}
+  .navlinks a{padding:11px 14px}
+  .burger{display:block}
+  .hm{font-size:9.5px}
+}
+
+/* ---------- projects ---------- */
+.proj{
+  background:var(--card);border:1px solid var(--line);border-radius:26px;
+  padding:28px 28px 24px;box-shadow:var(--shadow);margin-bottom:26px
+}
+.phead{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.pnum{
+  font-family:'Fraunces',serif;font-size:12px;font-weight:700;letter-spacing:.14em;
+  color:var(--ink-3);margin-bottom:4px
+}
+.phead h3{font-size:1.42rem}
+.psub{font-size:13px;color:var(--ink-3);margin-top:5px}
+.plink{padding:9px 18px;font-size:13px;white-space:nowrap}
+.ptags{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0 14px}
+.pbody{font-size:14.5px;color:var(--ink-2);max-width:900px;margin-bottom:18px}
+.pbody b,.takeaway b{color:var(--ink)}
+.takeaway{
+  margin-top:20px;background:linear-gradient(135deg,var(--butter),var(--peach));
+  border-radius:18px;padding:19px 22px;font-size:14px;color:#5A4A32;line-height:1.62
+}
+.takeaway b{color:#3F3320}
+</style>
+</head>
+<body>
+<div class="blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><i></i>Yash Shah</div>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <div class="navlinks" id="nl">
+      <a href="#dash">Dashboards</a>
+      <a href="#projects">Projects</a>
+      <a href="#work">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#edu">Education</a>
+      <a class="cta" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="pill"><span class="dot"></span>Open to Financial Analyst / FP&amp;A roles</div>
+    <h1>Turning finance data into<br><em>decisions people act on</em></h1>
+    <p class="tagline">Financial Analyst with 5+ years across Cloud FinOps, Revenue Operations, and product analytics, building the churn models, retention analysis, forecasts, and dashboards that leadership acts on.</p>
+    <div class="hero-meta">
+      <span class="chip">📍 San Francisco, CA</span>
+      <span class="chip">🎓 M.S. Business Analytics</span>
+      <span class="chip">📊 FP&amp;A · FinOps · RevOps</span>
+      <span class="chip">🛠 SQL · Python · Tableau · SAP</span>
+    </div>
+    <div class="hero-btns">
+      <a class="btn btn-p" href="#projects">See the projects →</a>
+      <a class="btn btn-s" href="#dash">Dashboards</a>
+      <a class="btn btn-s" href="mailto:yashshah0610us@gmail.com">✉ Email me</a>
+      <a class="btn btn-s" href="https://www.linkedin.com/in/yashshah0610" target="_blank" rel="noopener">in LinkedIn</a>
+      <a class="btn btn-s" href="Yash_Shah_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+    </div>
+
+    <div class="kpis reveal">
+      <div class="kpi"><div class="n" data-to="18" data-suf="%">0</div><div class="l">Cloud spend variance closed</div></div>
+      <div class="kpi"><div class="n" data-to="15" data-suf="%">0</div><div class="l">Retention lift from churn model</div></div>
+      <div class="kpi"><div class="n" data-to="12" data-suf="%">0</div><div class="l">Vendor cost savings</div></div>
+      <div class="kpi"><div class="n" data-to="80" data-suf="%">0</div><div class="l">Manual reporting eliminated</div></div>
+      <div class="kpi"><div class="n" data-to="1" data-suf="M+">0</div><div class="l">Records modeled per cycle</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="dash">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div class="eyebrow">Interactive dashboards</div>
+      <h2>The reporting I build, in the browser</h2>
+      <p>Three live mini-dashboards modeled on the reporting packages I own day to day. Hover the charts, switch tabs, and drag the forecast slider , everything recalculates.</p>
+    </div>
+
+    <div class="tabs reveal">
+      <button class="tab on" data-t="finops">☁️ Cloud FinOps</button>
+      <button class="tab" data-t="revops">📈 Revenue Operations</button>
+      <button class="tab" data-t="media">🎙 Media Finance</button>
+    </div>
+
+    <!-- FINOPS -->
+    <div class="panel on" id="p-finops">
+      <div class="ctl">
+        <span>Forecast growth assumption</span>
+        <input type="range" id="growth" min="-10" max="25" value="6">
+        <span class="val" id="growthv">+6%</span>
+        <span style="color:var(--ink-3);font-size:12px">→ redraws budget vs. actual forecast</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <h3>Cloud spend: budget vs. actual vs. forecast <span class="badge" id="varbadge">Under budget</span></h3>
+          <div class="sub">Monthly AWS spend against approved budget, with rolling forecast</div>
+          <div class="cw"><canvas id="c_budget"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Cost allocation by service</h3>
+          <div class="sub">Chargeback split across cost centers</div>
+          <div class="cw"><canvas id="c_alloc"></canvas></div>
+        </div>
+      </div>
+      <div class="grid g3" style="margin-top:18px">
+        <div class="card">
+          <h3>Variance drivers</h3>
+          <div class="sub">Favorable / unfavorable vs. plan (YTD, $K)</div>
+          <div class="cw short"><canvas id="c_var"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Capital investment ROI</h3>
+          <div class="sub">Modeled proposals: rate of return vs. payback period</div>
+          <div class="cw short"><canvas id="c_roi"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>FinOps scorecard</h3>
+          <div class="sub">Month-end close metrics</div>
+          <div class="mrow"><span>Unallocated spend</span><span><b>4.1%</b> <span class="up">▼ 18pp</span></span></div>
+          <div class="mrow"><span>Forecast accuracy</span><span><b>96.2%</b> <span class="up">▲ 7pp</span></span></div>
+          <div class="mrow"><span>Cost per workload</span><span><b>$1,840</b> <span class="up">▼ 11%</span></span></div>
+          <div class="mrow"><span>Accruals booked on time</span><span><b>100%</b> <span class="up">▲</span></span></div>
+          <div class="mrow"><span>Vendor contracts renegotiated</span><span><b>9</b></span></div>
+          <div class="mrow"><span>Close cycle</span><span><b>3.5 days</b> <span class="up">▼ 1.5d</span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVOPS -->
+    <div class="panel" id="p-revops">
+      <div class="grid g2">
+        <div class="card">
+          <h3>ARR growth &amp; net revenue retention</h3>
+          <div class="sub">Recurring revenue base with NRR overlay, 8 quarters</div>
+          <div class="cw"><canvas id="c_arr"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Revenue mix</h3>
+          <div class="sub">New / expansion / contraction / churn</div>
+          <div class="cw"><canvas id="c_mix"></canvas></div>
+        </div>
+      </div>
+      <div class="grid g3" style="margin-top:18px">
+        <div class="card">
+          <h3>Cohort retention heatmap</h3>
+          <div class="sub">% of cohort retained by month since signup</div>
+          <div class="hm" id="heat" style="margin-top:8px"></div>
+        </div>
+        <div class="card">
+          <h3>Quote-to-cash funnel</h3>
+          <div class="sub">Pipeline conversion, trailing quarter</div>
+          <div class="fn" id="funnel"></div>
+        </div>
+        <div class="card">
+          <h3>Price / volume / mix</h3>
+          <div class="sub">Drivers of revenue change vs. prior year</div>
+          <div class="cw short"><canvas id="c_pvm"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEDIA -->
+    <div class="panel" id="p-media">
+      <div class="grid g2">
+        <div class="card">
+          <h3>Departmental budget vs. actual</h3>
+          <div class="sub">Public media cost centers, fiscal year ($K)</div>
+          <div class="cw"><canvas id="c_dept"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Revenue streams</h3>
+          <div class="sub">Membership, underwriting, grants, events</div>
+          <div class="cw"><canvas id="c_rev"></canvas></div>
+        </div>
+      </div>
+      <div class="grid g3" style="margin-top:18px">
+        <div class="card">
+          <h3>Membership revenue trend</h3>
+          <div class="sub">Monthly giving vs. one-time donations</div>
+          <div class="cw short"><canvas id="c_mem"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Automation impact</h3>
+          <div class="sub">Analyst hours per reporting cycle</div>
+          <div class="cw short"><canvas id="c_auto"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Planning highlights</h3>
+          <div class="sub">What the reporting changed</div>
+          <div class="mrow"><span>Manual effort removed</span><span><b>80%</b></span></div>
+          <div class="mrow"><span>Records queried per run</span><span><b>1M+</b></span></div>
+          <div class="mrow"><span>Reports automated</span><span><b>14</b></span></div>
+          <div class="mrow"><span>Depts on budget-to-actual</span><span><b>6</b></span></div>
+          <div class="mrow"><span>Reporting lag</span><span><b>Real time</b> <span class="up">▼ from 5d</span></span></div>
+          <div class="mrow"><span>Dashboards shipped</span><span><b>11</b></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div class="eyebrow">Projects</div>
+      <h2>Three product analytics projects</h2>
+      <p>Working Python, not slideware. Every figure below is printed by the script in the repo, so cloning it reproduces these numbers exactly. All data is synthetic and seeded, and the three projects share one customer base so they reconcile with each other. Each ends with the takeaway and the limits of the method used.</p>
+    </div>
+
+    <!-- ============ PROJECT 1 ============ -->
+    <div class="proj reveal">
+      <div class="phead">
+        <div>
+          <div class="pnum">01</div>
+          <h3>Customer Churn and Retention Analysis</h3>
+          <div class="psub">Cohort retention, GRR and NRR, churn driver model, revenue at risk</div>
+        </div>
+        <a class="btn btn-s plink" href="https://github.com/Yash1341s/yash-shah-finops/tree/main/projects/01-churn-and-retention" target="_blank" rel="noopener">View code ↗</a>
+      </div>
+      <div class="ptags"><span class="jtag">Python</span><span class="jtag">pandas</span><span class="jtag">scikit-learn</span><span class="jtag">Cohort analysis</span><span class="jtag">Logistic regression</span><span class="jtag">LTV</span></div>
+      <p class="pbody">6,400 accounts, $4.71M gross MRR. Retention falls from <b>90.3% at month 1 to 52.8% at month 12</b>. Monthly revenue churn of 4.13% implies annual gross revenue retention of <b>60.3%</b>. A logistic model scores every live account and ranks CS follow up by revenue at stake.</p>
+      <div class="grid g2" style="margin-top:6px">
+        <div class="card">
+          <h3>Retention curve and survival by plan</h3>
+          <div class="sub">Percent of accounts still active by months since signup</div>
+          <div class="cw"><canvas id="c_r1"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Churn drivers, odds ratios</h3>
+          <div class="sub">Effect of a one standard deviation move. Above 1 increases churn</div>
+          <div class="cw"><canvas id="c_r2"></canvas></div>
+        </div>
+      </div>
+      <div class="grid g3" style="margin-top:18px">
+        <div class="card">
+          <h3>Revenue at risk</h3>
+          <div class="sub">Live accounts by model risk band, ARR</div>
+          <div class="cw short"><canvas id="c_r3"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>LTV by segment</h3>
+          <div class="sub">At a 78% gross margin assumption</div>
+          <div class="cw short"><canvas id="c_r4"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Model performance</h3>
+          <div class="sub">Holdout set, 30% of the base</div>
+          <div class="mrow"><span>ROC AUC</span><span><b>0.731</b></span></div>
+          <div class="mrow"><span>Top decile lift</span><span><b>1.58x</b></span></div>
+          <div class="mrow"><span>Riskiest decile churn</span><span><b>87.5%</b></span></div>
+          <div class="mrow"><span>Base rate</span><span><b>55.4%</b></span></div>
+          <div class="mrow"><span>ARR flagged at risk</span><span><b>$9.09M</b></span></div>
+          <div class="mrow"><span>Value of a 20% save rate</span><span><b>$1.82M</b> <span class="up">ARR</span></span></div>
+        </div>
+      </div>
+      <div class="takeaway">
+        <b>Key takeaway.</b> AUC 0.731 is honest rather than impressive, and it is the right number to quote. Churn is partly idiosyncratic, so what matters operationally is the lift: the model concentrates churners <b>1.58x in the top decile</b>, enough to prioritise a CS queue on revenue at stake. A churn model claiming 0.95 would warrant suspicion. The more actionable finding is that the strongest lever here is commercial rather than behavioural. <b>Monthly billing carries a 1.70 odds ratio</b>, larger than any product usage variable, which points at an annual contract incentive before it points at the roadmap: a cheaper intervention and a faster one to test.
+      </div>
+    </div>
+
+    <!-- ============ PROJECT 2 ============ -->
+    <div class="proj reveal">
+      <div class="phead">
+        <div>
+          <div class="pnum">02</div>
+          <h3>Customer Support Performance Analysis</h3>
+          <div class="psub">SLA attainment, CSAT drivers, cost to serve, mix adjusted agent review</div>
+        </div>
+        <a class="btn btn-s plink" href="https://github.com/Yash1341s/yash-shah-finops/tree/main/projects/02-support-performance" target="_blank" rel="noopener">View code ↗</a>
+      </div>
+      <div class="ptags"><span class="jtag">Python</span><span class="jtag">SQL</span><span class="jtag">CS operations</span><span class="jtag">SLA analysis</span><span class="jtag">OLS regression</span><span class="jtag">Unit economics</span></div>
+      <p class="pbody">24,000 tickets, 18 agents, 12 months. First response SLA 79.5%, resolution SLA 65.3%, <b>both met on only 53.5%</b>. Cost to serve $402K a year on worked agent minutes. December volume ran 36% above the median month on flat headcount, and SLA fell to 53.4%.</p>
+      <div class="grid g2" style="margin-top:6px">
+        <div class="card">
+          <h3>Volume against SLA and CSAT</h3>
+          <div class="sub">The December staffing gap, month by month</div>
+          <div class="cw"><canvas id="c_s1"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>What moves CSAT</h3>
+          <div class="sub">OLS coefficients, points on the 1 to 5 scale</div>
+          <div class="cw"><canvas id="c_s2"></canvas></div>
+        </div>
+      </div>
+      <div class="grid g3" style="margin-top:18px">
+        <div class="card">
+          <h3>Handling time, p50 against p90</h3>
+          <div class="sub">Resolution hours by priority, against target</div>
+          <div class="cw short"><canvas id="c_s3"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Cost per ticket by channel</h3>
+          <div class="sub">Worked minutes at loaded agent cost, plus platform</div>
+          <div class="cw short"><canvas id="c_s4"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Support experience and churn</h3>
+          <div class="sub">Churn rate by tickets filed</div>
+          <div class="mrow"><span>1 ticket</span><span><b>52.5%</b></span></div>
+          <div class="mrow"><span>2 to 3 tickets</span><span><b>55.5%</b></span></div>
+          <div class="mrow"><span>4 to 6 tickets</span><span><b>55.5%</b></span></div>
+          <div class="mrow"><span>7 or more tickets</span><span><b>58.6%</b> <span class="down">▲ 6.1pp</span></span></div>
+          <div class="mrow"><span>Agent efficiency spread</span><span><b>2.2x</b></span></div>
+          <div class="mrow"><span>Self serve deflection value</span><span><b>$29K</b> <span class="up">per year</span></span></div>
+        </div>
+      </div>
+      <div class="takeaway">
+        <b>Key takeaway.</b> Two methodology points carry this analysis. First, <b>cost per ticket has to use worked minutes, not elapsed resolution time</b>: a ticket sitting in a queue overnight is not consuming salary, and costing off elapsed time inflates cost to serve by more than an order of magnitude. Second, the regression produces a counterintuitive result. Once you control for whether the SLA was breached, <b>raw duration adds almost nothing to CSAT</b>, at 0.01 points. Customers react to the promise being broken, not to the clock. That argues for setting realistic SLA targets over running a blanket speed push, which is the opposite of what a dashboard of average handle times would suggest.
+      </div>
+    </div>
+
+    <!-- ============ PROJECT 3 ============ -->
+    <div class="proj reveal">
+      <div class="phead">
+        <div>
+          <div class="pnum">03</div>
+          <h3>Product Adoption and Activation Analysis</h3>
+          <div class="psub">Activation funnel, adoption against retention, engagement segments, PQL scoring</div>
+        </div>
+        <a class="btn btn-s plink" href="https://github.com/Yash1341s/yash-shah-finops/tree/main/projects/03-product-adoption" target="_blank" rel="noopener">View code ↗</a>
+      </div>
+      <div class="ptags"><span class="jtag">Python</span><span class="jtag">Funnel analysis</span><span class="jtag">Retention</span><span class="jtag">Segmentation</span><span class="jtag">PQL scoring</span><span class="jtag">Expansion revenue</span></div>
+      <p class="pbody">Nine tracked features across the same 6,400 accounts. Only <b>35.1% fully activate</b>. Churn hazard runs <b>3.5x higher</b> for the shallowest adopters than the deepest, even after correcting for tenure. In the top PQL decile, 99% of accounts already use more seats than they license.</p>
+      <div class="grid g2" style="margin-top:6px">
+        <div class="card">
+          <h3>Activation funnel</h3>
+          <div class="sub">Accounts reaching each step, with step conversion</div>
+          <div class="fn" id="afunnel"></div>
+          <div style="font-size:11.5px;color:var(--ink-3);margin-top:14px">Largest single leak is the final step at 61.1% conversion, 1,430 accounts, not the top of the funnel.</div>
+        </div>
+        <div class="card">
+          <h3>Adoption depth against churn hazard</h3>
+          <div class="sub">Monthly hazard corrects for tenure differences</div>
+          <div class="cw"><canvas id="c_a1"></canvas></div>
+        </div>
+      </div>
+      <div class="grid g3" style="margin-top:18px">
+        <div class="card">
+          <h3>Feature adoption and time to value</h3>
+          <div class="sub">Adoption rate against median days to first use</div>
+          <div class="cw short"><canvas id="c_a2"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Engagement segments</h3>
+          <div class="sub">Share of accounts against share of MRR</div>
+          <div class="cw short"><canvas id="c_a3"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Expansion readiness</h3>
+          <div class="sub">Accounts already exceeding licensed seats</div>
+          <div class="mrow"><span>0 to 1 features</span><span><b>0.7%</b></span></div>
+          <div class="mrow"><span>4 to 5 features</span><span><b>13.6%</b></span></div>
+          <div class="mrow"><span>6 to 7 features</span><span><b>24.4%</b></span></div>
+          <div class="mrow"><span>8 to 9 features</span><span><b>31.3%</b></span></div>
+          <div class="mrow"><span>Top PQL decile</span><span><b>99.0%</b></span></div>
+          <div class="mrow"><span>Seat true up value</span><span><b>$1.11M</b> <span class="up">ARR</span></span></div>
+        </div>
+      </div>
+      <div class="takeaway">
+        <b>Key takeaway, and the limits of it.</b> Causation runs both ways here. Accounts that intend to stay invest in setup, and accounts that invested in setup find it harder to leave. This analysis sizes the relationship and locates the leak; it does not establish that forcing adoption improves retention. The sound next step is a holdout test on an onboarding change, measured on <b>retention rather than activation rate</b>, since activation is the variable being manipulated. Two further design choices: the hazard column exists because a raw churn rate by adoption depth is confounded by tenure, and the PQL score is a <b>stated weighted index rather than a trained model</b>, because sales needs to know why an account surfaced in order to open the call.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div class="eyebrow">Experience</div>
+      <h2>Where I've done the work</h2>
+      <p>Click any role to expand the detail.</p>
+    </div>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div class="eyebrow">Capabilities</div>
+      <h2>Skills &amp; toolkit</h2>
+      <p>Filter by discipline.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="sgrid" id="sgrid"></div>
+  </div>
+</section>
+
+<section id="edu">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div class="eyebrow">Education</div>
+      <h2>Academic background</h2>
+    </div>
+    <div class="grid g2 reveal">
+      <div class="card" style="border-left:5px solid var(--lilac-d)">
+        <h3>M.S. in Business Analytics</h3>
+        <div class="sub">California State University, East Bay · Jan 2021 – Dec 2022</div>
+        <div class="jtags" style="padding:0"><span class="jtag">Financial Modeling</span><span class="jtag">Forecasting</span><span class="jtag">Statistics</span><span class="jtag">Data Visualization</span></div>
+      </div>
+      <div class="card" style="border-left:5px solid var(--mint-d)">
+        <h3>B.E. in Information Technology</h3>
+        <div class="sub">University of Mumbai · Jul 2015 – May 2019</div>
+        <div class="jtags" style="padding:0"><span class="jtag">Databases</span><span class="jtag">Programming</span><span class="jtag">Systems Analysis</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap reveal">
+    <h2>Let's talk numbers.</h2>
+    <p>Looking for a Financial Analyst who can own the forecast, explain the variance, and automate the reporting? I'd be glad to hear about the role.</p>
+    <div class="hero-btns" style="margin-top:0">
+      <a class="btn btn-p" href="mailto:yashshah0610us@gmail.com">✉ yashshah0610us@gmail.com</a>
+      <a class="btn btn-s" href="tel:+13413562673">📞 +1 341-356-2673</a>
+      <a class="btn btn-s" href="https://www.linkedin.com/in/yashshah0610" target="_blank" rel="noopener">in LinkedIn</a>
+    </div>
+    <div class="fnote">Built by hand in HTML, CSS, and Chart.js. Figures are directional and illustrate reporting structure, not employer financials.</div>
+  </div>
+</footer>
+
+<script>
+/* ================= palette ================= */
+const P={pink:'#F6C6D9',pinkD:'#E79BB8',blue:'#BFDFF2',blueD:'#8FC4E5',mint:'#C4E8D6',mintD:'#93D3B4',
+peach:'#FBDDC0',peachD:'#F3BE8C',lilac:'#DCD1F2',lilacD:'#BCA8E6',butter:'#FBEFC0',ink:'#463F55',ink3:'#948CA5'};
+
+Chart.defaults.font.family="Inter, system-ui, sans-serif";
+Chart.defaults.font.size=11;
+Chart.defaults.color=P.ink3;
+Chart.defaults.plugins.legend.labels.usePointStyle=true;
+Chart.defaults.plugins.legend.labels.boxWidth=7;
+Chart.defaults.plugins.legend.labels.padding=14;
+Chart.defaults.plugins.tooltip.backgroundColor='rgba(70,63,85,.94)';
+Chart.defaults.plugins.tooltip.padding=11;
+Chart.defaults.plugins.tooltip.cornerRadius=10;
+Chart.defaults.plugins.tooltip.titleFont={weight:'600',size:12};
+Chart.defaults.maintainAspectRatio=false;
+const GRID={grid:{color:'#F2ECF3',drawBorder:false},ticks:{padding:6}};
+const NOGRID={grid:{display:false},ticks:{padding:6}};
+
+/* ================= nav ================= */
+const nl=document.getElementById('nl');
+document.getElementById('burger').onclick=()=>nl.classList.toggle('open');
+nl.querySelectorAll('a').forEach(a=>a.onclick=()=>nl.classList.remove('open'));
+
+/* ================= reveal on scroll ================= */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ================= count-up KPIs ================= */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target, to=+el.dataset.to, suf=el.dataset.suf||'';
+  let t0=null;
+  const step=ts=>{
+    if(!t0)t0=ts;
+    const p=Math.min((ts-t0)/1300,1), eased=1-Math.pow(1-p,3);
+    el.textContent=(to<10?(eased*to).toFixed(1).replace(/\.0$/,''):Math.round(eased*to))+suf;
+    if(p<1)requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step); cio.unobserve(el);
+}),{threshold:.5});
+document.querySelectorAll('.kpi .n').forEach(el=>cio.observe(el));
+
+/* ================= tabs ================= */
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  const pn=document.getElementById('p-'+b.dataset.t);
+  pn.classList.add('on');
+  // charts built inside a hidden panel need a resize once visible
+  requestAnimationFrame(()=>pn.querySelectorAll('canvas').forEach(cv=>{
+    const ch=Chart.getChart(cv); if(ch) ch.resize();
+  }));
+});
+
+/* ================= FINOPS charts ================= */
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const budget=[410,415,420,428,435,440,448,455,460,468,475,482];
+const actual=[398,404,401,412,418,415,424,430,null,null,null,null];
+
+const cBudget=new Chart(document.getElementById('c_budget'),{
+  type:'bar',
+  data:{labels:M,datasets:[
+    {type:'bar',label:'Actual',data:actual,backgroundColor:P.blueD,borderRadius:7,barPercentage:.62,order:3},
+    {type:'line',label:'Budget',data:budget,borderColor:P.ink,borderWidth:2,borderDash:[6,4],pointRadius:0,tension:.35,order:1},
+    {type:'line',label:'Forecast',data:[],borderColor:P.pinkD,backgroundColor:'rgba(231,155,184,.16)',borderWidth:2.5,fill:true,pointRadius:3,pointBackgroundColor:P.pinkD,tension:.35,order:2}
+  ]},
+  options:{interaction:{mode:'index',intersect:false},
+    scales:{y:{...GRID,title:{display:true,text:'$K / month'}},x:NOGRID},
+    plugins:{tooltip:{callbacks:{label:c=>c.dataset.label+': $'+(c.parsed.y??0)+'K'}}}}
+});
+function redrawForecast(){
+  const g=+document.getElementById('growth').value/100;
+  const last=actual.filter(v=>v!==null).slice(-1)[0];
+  const f=actual.map(v=>v===null?null:v);
+  let cur=last;
+  for(let i=8;i<12;i++){cur=cur*(1+g/4);f[i]=Math.round(cur);}
+  f[7]=last;
+  cBudget.data.datasets[2].data=f;
+  cBudget.update();
+  const dec=f[11], bud=budget[11];
+  const b=document.getElementById('varbadge');
+  if(dec<=bud){b.textContent='Under budget · '+(((bud-dec)/bud*100).toFixed(1))+'% favorable';b.className='badge';}
+  else{b.textContent='Over budget · '+(((dec-bud)/bud*100).toFixed(1))+'% unfavorable';b.className='badge warn';}
+}
+document.getElementById('growth').oninput=e=>{
+  document.getElementById('growthv').textContent=(e.target.value>0?'+':'')+e.target.value+'%';
+  redrawForecast();
+};
+redrawForecast();
+
+new Chart(document.getElementById('c_alloc'),{
+  type:'doughnut',
+  data:{labels:['Compute','Storage','Data transfer','Analytics','Security','Other'],
+    datasets:[{data:[38,21,14,12,9,6],backgroundColor:[P.blueD,P.pinkD,P.mintD,P.peachD,P.lilacD,P.butter],borderWidth:3,borderColor:'#fff',hoverOffset:10}]},
+  options:{cutout:'58%',plugins:{legend:{position:'right'},
+    tooltip:{callbacks:{label:c=>c.label+': '+c.parsed+'% of allocated spend'}}}}
+});
+
+new Chart(document.getElementById('c_var'),{
+  type:'bar',
+  data:{labels:['Rightsizing','Reserved cap.','Vendor renegotiation','Data egress','New workloads','Licensing'],
+    datasets:[{data:[-142,-96,-63,38,71,22],
+      backgroundColor:c=>c.raw<0?P.mintD:P.peachD,borderRadius:7}]},
+  options:{indexAxis:'y',
+    scales:{x:{...GRID,title:{display:true,text:'Favorable ◀ | ▶ Unfavorable ($K)'}},y:NOGRID},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>(c.raw<0?'Favorable $':'Unfavorable $')+Math.abs(c.raw)+'K'}}}}
+});
+
+new Chart(document.getElementById('c_roi'),{
+  type:'bubble',
+  data:{datasets:[
+    {label:'Data platform',data:[{x:2.1,y:24,r:16}],backgroundColor:P.blueD},
+    {label:'Automation suite',data:[{x:1.4,y:31,r:13}],backgroundColor:P.pinkD},
+    {label:'Warehouse migration',data:[{x:3.2,y:18,r:20}],backgroundColor:P.mintD},
+    {label:'Security tooling',data:[{x:2.8,y:12,r:11}],backgroundColor:P.lilacD},
+    {label:'Reporting refresh',data:[{x:0.9,y:27,r:9}],backgroundColor:P.peachD}
+  ]},
+  options:{scales:{
+      x:{...GRID,title:{display:true,text:'Payback (years)'},min:0,max:4},
+      y:{...GRID,title:{display:true,text:'Rate of return (%)'},min:0,max:38}},
+    plugins:{legend:{position:'bottom'},
+      tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.raw.y+'% IRR, '+c.raw.x+'y payback'}}}}
+});
+
+/* ================= REVOPS charts ================= */
+const Q=['Q1 23','Q2 23','Q3 23','Q4 23','Q1 24','Q2 24','Q3 24','Q4 24'];
+new Chart(document.getElementById('c_arr'),{
+  type:'line',
+  data:{labels:Q,datasets:[
+    {type:'line',label:'ARR ($M)',data:[18.2,19.1,20.4,21.9,23.1,24.8,26.3,28.1],
+      borderColor:P.pinkD,backgroundColor:'rgba(231,155,184,.18)',fill:true,tension:.4,borderWidth:2.5,
+      pointRadius:4,pointBackgroundColor:'#fff',pointBorderColor:P.pinkD,pointBorderWidth:2,yAxisID:'y'},
+    {type:'line',label:'Net revenue retention (%)',data:[98,101,103,104,106,108,109,111],
+      borderColor:P.blueD,borderWidth:2.5,tension:.4,pointRadius:3,borderDash:[5,4],yAxisID:'y1'}
+  ]},
+  options:{interaction:{mode:'index',intersect:false},
+    scales:{y:{...GRID,title:{display:true,text:'ARR ($M)'}},
+      y1:{position:'right',grid:{display:false},min:90,max:120,title:{display:true,text:'NRR (%)'}},x:NOGRID}}
+});
+
+new Chart(document.getElementById('c_mix'),{
+  type:'bar',
+  data:{labels:Q.slice(4),datasets:[
+    {label:'New',data:[1.4,1.6,1.5,1.8],backgroundColor:P.mintD,stack:'s',borderRadius:5},
+    {label:'Expansion',data:[.9,1.1,1.0,1.2],backgroundColor:P.blueD,stack:'s',borderRadius:5},
+    {label:'Contraction',data:[-.4,-.3,-.35,-.3],backgroundColor:P.peachD,stack:'s',borderRadius:5},
+    {label:'Churn',data:[-.7,-.6,-.55,-.5],backgroundColor:P.pinkD,stack:'s',borderRadius:5}
+  ]},
+  options:{scales:{y:{...GRID,stacked:true,title:{display:true,text:'$M change'}},x:{...NOGRID,stacked:true}},
+    plugins:{legend:{position:'bottom'}}}
+});
+
+/* heatmap */
+(function(){
+  const rows=[['Jan',100,88,81,77,74,72],['Feb',100,90,84,80,78,76],['Mar',100,91,86,83,81,79],
+              ['Apr',100,93,89,86,84,83],['May',100,94,91,89,87,86]];
+  const h=document.getElementById('heat');
+  h.innerHTML='<div class="hl"></div>'+['M0','M1','M2','M3','M4','M5'].map(x=>`<div class="hl" style="text-align:center">${x}</div>`).join('');
+  rows.forEach(r=>{
+    h.insertAdjacentHTML('beforeend',`<div class="hl">${r[0]}</div>`);
+    r.slice(1).forEach(v=>{
+      const t=(v-70)/30;
+      h.insertAdjacentHTML('beforeend',
+        `<div class="hc" style="background:rgba(147,211,180,${(.22+t*.78).toFixed(2)})" title="${r[0]} cohort, retained ${v}%">${v}</div>`);
+    });
+  });
+})();
+
+/* funnel */
+(function(){
+  const f=[['Leads',12400,P.lilac],['Qualified',6820,P.blue],['Quoted',3140,P.mint],
+           ['Negotiation',1490,P.butter],['Closed won',892,P.pink]];
+  const top=f[0][1];
+  document.getElementById('funnel').innerHTML=f.map(([l,v,c],i)=>{
+    const w=Math.max(34,v/top*100);
+    const conv=i? ' · '+(v/f[i-1][1]*100).toFixed(0)+'%':'';
+    return `<div class="fbar" style="width:${w}%;background:${c}" title="${l}: ${v.toLocaleString()}">
+      <span>${l}</span><span>${v.toLocaleString()}${conv}</span></div>`;
+  }).join('');
+})();
+
+new Chart(document.getElementById('c_pvm'),{
+  type:'bar',
+  data:{labels:['Price','Volume','Mix','FX','Total'],
+    datasets:[{data:[2.1,3.4,-0.8,-0.3,4.4],
+      backgroundColor:[P.blueD,P.mintD,P.peachD,P.pinkD,P.lilacD],borderRadius:7}]},
+  options:{scales:{y:{...GRID,title:{display:true,text:'$M vs. PY'}},x:NOGRID},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>(c.raw>0?'+':'')+c.raw+'M vs. prior year'}}}}
+});
+
+/* ================= MEDIA charts ================= */
+new Chart(document.getElementById('c_dept'),{
+  type:'bar',
+  data:{labels:['News','Arts','Education','Digital','Events','Ops'],
+    datasets:[
+      {label:'Budget',data:[2450,1180,860,1320,540,980],backgroundColor:P.lilac,borderRadius:7},
+      {label:'Actual',data:[2380,1240,790,1290,610,940],backgroundColor:P.mintD,borderRadius:7}
+    ]},
+  options:{scales:{y:{...GRID,title:{display:true,text:'$K'}},x:NOGRID},
+    plugins:{legend:{position:'bottom'},tooltip:{callbacks:{
+      afterBody:i=>{const idx=i[0].dataIndex,b=[2450,1180,860,1320,540,980][idx],a=[2380,1240,790,1290,610,940][idx];
+        return (a<=b?'Favorable $':'Unfavorable $')+Math.abs(b-a)+'K';}}}}}
+});
+
+new Chart(document.getElementById('c_rev'),{
+  type:'polarArea',
+  data:{labels:['Membership','Underwriting','Grants','Events','Digital'],
+    datasets:[{data:[42,26,18,8,6],backgroundColor:[P.pink,P.blue,P.mint,P.peach,P.lilac],borderWidth:2,borderColor:'#fff'}]},
+  options:{scales:{r:{grid:{color:'#F2ECF3'},ticks:{display:false}}},plugins:{legend:{position:'right'},
+    tooltip:{callbacks:{label:c=>c.label+': '+c.parsed.r+'% of revenue'}}}}
+});
+
+new Chart(document.getElementById('c_mem'),{
+  type:'line',
+  data:{labels:['Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'],
+    datasets:[
+      {type:'line',label:'Sustaining',data:[310,318,325,336,352,398,364,358,366],
+        borderColor:P.mintD,backgroundColor:'rgba(147,211,180,.2)',fill:true,tension:.4,borderWidth:2.5,pointRadius:0},
+      {type:'line',label:'One-time',data:[92,88,96,118,164,262,104,96,108],
+        borderColor:P.peachD,borderWidth:2.5,tension:.4,pointRadius:0}
+    ]},
+  options:{interaction:{mode:'index',intersect:false},
+    scales:{y:{...GRID,title:{display:true,text:'$K'}},x:NOGRID},plugins:{legend:{position:'bottom'}}}
+});
+
+new Chart(document.getElementById('c_auto'),{
+  type:'bar',
+  data:{labels:['Audience panel','NPR ratings','Revenue pack','Budget vs. actual'],
+    datasets:[
+      {label:'Before',data:[18,14,22,16],backgroundColor:P.peach,borderRadius:6},
+      {label:'After',data:[3.5,2,4.5,3],backgroundColor:P.blueD,borderRadius:6}
+    ]},
+  options:{indexAxis:'y',scales:{x:{...GRID,title:{display:true,text:'Hours per cycle'}},y:NOGRID},
+    plugins:{legend:{position:'bottom'}}}
+});
+
+
+/* ================= PROJECT CHARTS (values printed by the repo scripts) ================= */
+
+/* --- 01 churn: retention curve + survival by plan --- */
+new Chart(document.getElementById('c_r1'),{
+  type:'line',
+  data:{labels:[0,1,2,3,4,5,6,7,8,9,10,11,12],datasets:[
+    {label:'All accounts',data:[100,90.3,84.1,79.2,75.0,71.5,68.2,63.8,60.8,58.75,56.33,54.26,52.76],
+      borderColor:P.ink,borderWidth:3,pointRadius:0,tension:.3},
+    {label:'Starter plan',data:[100,88.0,79.5,70.0,66.2,62.8,59.9,57.0,54.4,52.2,50.3,48.9,47.7],
+      borderColor:P.peachD,borderWidth:2,pointRadius:0,tension:.3},
+    {label:'Growth plan',data:[100,92.0,86.5,79.1,76.0,74.0,72.2,70.0,68.3,66.7,65.3,63.8,62.5],
+      borderColor:P.mintD,borderWidth:2,pointRadius:0,tension:.3},
+    {label:'Enterprise plan',data:[100,91.5,85.8,78.9,75.4,73.0,71.3,69.2,67.4,65.6,64.0,62.5,61.2],
+      borderColor:P.blueD,borderWidth:2,pointRadius:0,tension:.3}
+  ]},
+  options:{interaction:{mode:'index',intersect:false},
+    scales:{y:{...GRID,min:40,max:100,title:{display:true,text:'Still active (%)'}},
+      x:{...NOGRID,title:{display:true,text:'Months since signup'}}},
+    plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'%'}}}}
+});
+
+/* --- 01 churn: odds ratios --- */
+const ORL=['Monthly billing','Starter plan','Support tickets / mo','Days since last login',
+           'Seats','Onboarding completed','Avg CSAT','Features adopted','Seat utilisation'];
+const OR=[1.698,1.337,1.263,1.077,0.967,0.973,0.729,0.668,0.538];
+new Chart(document.getElementById('c_r2'),{
+  type:'bar',
+  data:{labels:ORL,datasets:[{data:OR.map(v=>v-1),
+    backgroundColor:OR.map(v=>v>1?P.peachD:P.mintD),borderRadius:7}]},
+  options:{indexAxis:'y',
+    scales:{x:{...GRID,title:{display:true,text:'Reduces churn ◀ | ▶ Increases churn'},
+      ticks:{callback:v=>(v+1).toFixed(1)}},y:{...NOGRID,ticks:{font:{size:10}}}},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>
+      'Odds ratio '+(c.raw+1).toFixed(3)+(c.raw>0?' (increases churn)':' (reduces churn)')}}}}
+});
+
+/* --- 01 churn: revenue at risk --- */
+new Chart(document.getElementById('c_r3'),{
+  type:'bar',
+  data:{labels:['Low','Moderate','High','Critical'],
+    datasets:[{data:[5.95,12.39,7.51,1.57],
+      backgroundColor:[P.mintD,P.blueD,P.peachD,P.pinkD],borderRadius:7}]},
+  options:{scales:{y:{...GRID,title:{display:true,text:'ARR ($M)'}},x:NOGRID},
+    plugins:{legend:{display:false},tooltip:{callbacks:{
+      label:c=>'$'+c.raw+'M ARR',
+      afterLabel:c=>[575,1156,869,254][c.dataIndex].toLocaleString()+' accounts'}}}}
+});
+
+/* --- 01 churn: LTV --- */
+new Chart(document.getElementById('c_r4'),{
+  type:'bar',
+  data:{labels:['Enterprise','Mid Market','SMB'],
+    datasets:[{data:[61647,11481,1825],
+      backgroundColor:[P.lilacD,P.blueD,P.pinkD],borderRadius:7}]},
+  options:{indexAxis:'y',
+    scales:{x:{...GRID,type:'logarithmic',title:{display:true,text:'LTV ($, log scale)'}},y:NOGRID},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>
+      'LTV $'+c.raw.toLocaleString()+' · lifetime '+[24.5,24.1,17.4][c.dataIndex]+' months'}}}}
+});
+
+/* --- 02 support: volume vs SLA and CSAT --- */
+const SM=['Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun'];
+new Chart(document.getElementById('c_s1'),{
+  type:'bar',
+  data:{labels:SM,datasets:[
+    {type:'bar',label:'Tickets',data:[2010,1887,1873,1891,2315,2605,1915,1764,1937,1966,1919,1918],
+      backgroundColor:SM.map((m,i)=>i===4||i===5?P.peachD:P.blue),borderRadius:6,yAxisID:'y',order:3},
+    {type:'line',label:'Resolution SLA (%)',data:[67.0,69.4,66.9,67.7,55.6,53.4,68.8,67.2,69.6,68.6,68.2,67.3],
+      borderColor:P.ink,borderWidth:2.5,pointRadius:3,tension:.3,yAxisID:'y1',order:1},
+    {type:'line',label:'CSAT (x20 to scale)',data:[4.12,4.13,4.09,4.16,3.97,3.95,4.13,4.11,4.16,4.09,4.15,4.09].map(v=>v*20),
+      borderColor:P.pinkD,borderWidth:2,borderDash:[5,4],pointRadius:0,tension:.3,yAxisID:'y1',order:2}
+  ]},
+  options:{interaction:{mode:'index',intersect:false},
+    scales:{y:{...GRID,title:{display:true,text:'Tickets'}},
+      y1:{position:'right',grid:{display:false},min:45,max:90,title:{display:true,text:'SLA % / CSAT scaled'}},
+      x:NOGRID},
+    plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>
+      c.dataset.label.startsWith('CSAT')?'CSAT: '+(c.parsed.y/20).toFixed(2):
+      c.dataset.label+': '+c.parsed.y.toLocaleString()}}}}
+});
+
+/* --- 02 support: CSAT drivers --- */
+new Chart(document.getElementById('c_s2'),{
+  type:'bar',
+  data:{labels:['Resolution SLA breach','First response SLA breach','Ticket reopened',
+                'Each touch past the 2nd','Longer elapsed time'],
+    datasets:[{data:[-0.640,-0.485,-0.425,-0.101,-0.006],
+      backgroundColor:[P.pinkD,P.peachD,P.peach,P.blue,P.mint],borderRadius:7}]},
+  options:{indexAxis:'y',
+    scales:{x:{...GRID,title:{display:true,text:'CSAT points lost (1 to 5 scale)'}},
+      y:{...NOGRID,ticks:{font:{size:10}}}},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw+' CSAT points'}}}}
+});
+
+/* --- 02 support: p50 vs p90 --- */
+new Chart(document.getElementById('c_s3'),{
+  type:'bar',
+  data:{labels:['P1','P2','P3','P4'],datasets:[
+    {label:'p50 resolution',data:[6.02,17.83,54.37,89.73],backgroundColor:P.mintD,borderRadius:6},
+    {label:'p90 resolution',data:[14.59,44.26,138.86,226.73],backgroundColor:P.peachD,borderRadius:6},
+    {type:'line',label:'SLA target',data:[8,24,72,120],borderColor:P.ink,borderWidth:2,
+      borderDash:[5,4],pointRadius:4,pointStyle:'rectRot',showLine:false}
+  ]},
+  options:{scales:{y:{...GRID,type:'logarithmic',title:{display:true,text:'Hours (log)'}},x:NOGRID},
+    plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'h'}}}}
+});
+
+/* --- 02 support: cost per ticket --- */
+new Chart(document.getElementById('c_s4'),{
+  type:'bar',
+  data:{labels:['Phone','Email','In-app chat','Community'],
+    datasets:[{data:[24.17,17.00,15.83,7.99],
+      backgroundColor:[P.pinkD,P.peachD,P.blueD,P.mintD],borderRadius:7}]},
+  options:{scales:{y:{...GRID,title:{display:true,text:'$ per ticket'}},x:NOGRID},
+    plugins:{legend:{display:false},tooltip:{callbacks:{
+      label:c=>'$'+c.raw.toFixed(2)+' per ticket',
+      afterLabel:c=>[3768,8753,8993,2486][c.dataIndex].toLocaleString()+' tickets'}}}}
+});
+
+/* --- 03 adoption: activation funnel --- */
+(function(){
+  const f=[['Signed up',6400,100.0,P.lilac],['Workspace setup',5851,91.4,P.blue],
+           ['Invite teammates',4688,80.1,P.mint],['First report',3677,78.4,P.butter],
+           ['Saved views (activated)',2247,61.1,P.pink]];
+  document.getElementById('afunnel').innerHTML=f.map(([l,v,c,col],i)=>{
+    const w=Math.max(36,v/6400*100);
+    return `<div class="fbar" style="width:${w}%;background:${col}" title="${l}: ${v.toLocaleString()} accounts, ${c}% step conversion">
+      <span>${l}</span><span>${v.toLocaleString()}${i?' · '+c+'%':''}</span></div>`;
+  }).join('');
+})();
+
+/* --- 03 adoption: depth vs hazard --- */
+new Chart(document.getElementById('c_a1'),{
+  type:'bar',
+  data:{labels:['0 to 1','2 to 3','4 to 5','6 to 7','8 to 9'],datasets:[
+    {type:'bar',label:'Cumulative churn (%)',data:[77.6,63.8,54.4,47.1,44.4],
+      backgroundColor:P.pink,borderRadius:7,yAxisID:'y'},
+    {type:'line',label:'Monthly churn hazard (%)',data:[9.70,6.44,4.57,3.57,2.79],
+      borderColor:P.lilacD,borderWidth:3,pointRadius:5,pointBackgroundColor:'#fff',
+      pointBorderColor:P.lilacD,pointBorderWidth:2,tension:.3,yAxisID:'y1'}
+  ]},
+  options:{interaction:{mode:'index',intersect:false},
+    scales:{y:{...GRID,title:{display:true,text:'Cumulative churn (%)'}},
+      y1:{position:'right',grid:{display:false},min:0,max:12,title:{display:true,text:'Monthly hazard (%)'}},
+      x:{...NOGRID,title:{display:true,text:'Features adopted'}}},
+    plugins:{legend:{position:'bottom'},tooltip:{callbacks:{
+      afterBody:i=>[152,1519,3206,1424,99][i[0].dataIndex].toLocaleString()+' accounts'}}}}
+});
+
+/* --- 03 adoption: adoption rate vs time to value --- */
+new Chart(document.getElementById('c_a2'),{
+  type:'bubble',
+  data:{datasets:[
+    {label:'Core',data:[{x:5.8,y:91.4,r:14},{x:10.7,y:79.0,r:13},{x:17.3,y:74.3,r:12}],backgroundColor:P.mintD},
+    {label:'Activation',data:[{x:25.2,y:56.0,r:11},{x:34.9,y:41.8,r:10}],backgroundColor:P.blueD},
+    {label:'Advanced',data:[{x:46.2,y:23.7,r:9},{x:59.9,y:31.5,r:9},{x:73.0,y:28.6,r:9}],backgroundColor:P.lilacD},
+    {label:'Power',data:[{x:89.7,y:17.5,r:8}],backgroundColor:P.pinkD}
+  ]},
+  options:{scales:{
+      x:{...GRID,title:{display:true,text:'Median days to first use'}},
+      y:{...GRID,title:{display:true,text:'Adoption (%)'},min:0,max:100}},
+    plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>
+      c.dataset.label+': '+c.raw.y+'% adopted, '+c.raw.x+' days to first use'}}}}
+});
+
+/* --- 03 adoption: engagement segments --- */
+new Chart(document.getElementById('c_a3'),{
+  type:'bar',
+  data:{labels:['Power','Core','Casual','Dormant'],datasets:[
+    {label:'Share of accounts (%)',data:[16.0,45.7,35.9,2.4],backgroundColor:P.blue,borderRadius:6},
+    {label:'Share of MRR (%)',data:[17.4,47.2,33.5,1.9],backgroundColor:P.lilacD,borderRadius:6},
+    {type:'line',label:'Churn rate (%)',data:[41.6,50.3,66.7,77.6],borderColor:P.pinkD,
+      borderWidth:2.5,pointRadius:4,tension:.3}
+  ]},
+  options:{scales:{y:{...GRID,title:{display:true,text:'Percent'}},x:NOGRID},
+    plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'%'}}}}
+});
+
+/* ================= timeline ================= */
+const JOBS=[
+ {t:'Cloud FinOps & Financial Analyst',c:'Nurix Therapeutics · San Francisco, CA',d:'Jan 2025 – Present',
+  b:['Own <b>cloud FinOps budgeting, forecasting and monthly variance analysis</b> across AWS, comparing actuals to budget and forecast and reporting findings with recommendations to Finance and IT leadership, reducing unallocated cloud spend by 18%.',
+     'Build <b>rates of return, ROI, payback and depreciation models</b> for fixed capital and infrastructure investment proposals, supporting capital approval and prioritization decisions.',
+     'Analyze <b>100K+ vendor transactions</b> to produce cost trend, accrual and spend performance reports, influencing contract negotiations and delivering 12% vendor cost savings.',
+     'Prepare monthly <b>financial reporting packages and P&L dashboards</b> in Excel, Python and Tableau for cost-center owners.',
+     'Support <b>month-end close</b> with cost-center reconciliation, accrual preparation and chargeback allocation.'],
+  g:['FinOps','Budgeting & Forecasting','Variance Analysis','ROI Modeling','AWS','Python','Tableau']},
+ {t:'Senior RevOps & Financial Analyst',c:'Consensus Cloud Solutions · CA',d:'Aug 2023 – Jan 2025',
+  b:['Owned <b>RevOps financial reporting</b> for a 1M+ user SaaS portfolio covering bookings, billings, ARR/MRR, churn and net revenue retention.',
+     'Built <b>revenue and P&L forecast models</b> in Excel and SQL, analyzing price/volume/mix drivers and preparing variance commentary for executive planning.',
+     'Generated forecasts and analyzed <b>trends in sales, revenue and margin</b>, with cohort and profitability analysis on 100,000+ users that improved retention by 15%.',
+     'Automated <b>quote-to-cash, billing and pipeline reporting</b> in Salesforce CRM, improving revenue data accuracy across 3 departments.'],
+  g:['RevOps','ARR/MRR','Forecasting','Churn Analysis','SQL','Salesforce','Python']},
+ {t:'Financial & Revenue Operations Analyst',c:'KQED · San Francisco, CA',d:'Aug 2022 – Jun 2023',
+  b:['Prepared monthly <b>financial and revenue reports</b> covering membership revenue, underwriting sales and departmental budget vs. actual performance.',
+     'Automated audience, ratings and revenue reporting in <b>Python</b>, cutting manual effort 80% and enabling real-time visibility into revenue and cost trends.',
+     'Ran complex <b>SQL</b> on 1M+ records and built Google Data Studio dashboards surfacing financial KPIs and revenue trends.',
+     'Built <b>project-level cost tracking and budget-to-actual dashboards</b> to monitor spend against plan.'],
+  g:['Budget vs. Actual','Revenue Reporting','SQL','Python','Data Studio']},
+ {t:'Data Analyst',c:'International Programs, CSU East Bay · CA',d:'Mar 2021 – Dec 2022',
+  b:['Built interactive <b>Salesforce Lightning</b> dashboards covering application volume, conversion and tuition revenue pipeline.',
+     'Used <b>advanced Excel</b> (VLOOKUP, PivotTables) to segment applicant data, improving satisfaction rates by 80%.'],
+  g:['Salesforce','Excel','Reporting']},
+ {t:'Business Data Analyst',c:'Tata Consultancy Services · India',d:'Jun 2019 – Dec 2020',
+  b:['Designed <b>SAP and Excel-based financial reporting</b> to support enterprise system implementations and cost tracking.',
+     'Delivered executive dashboards with PivotTables, slicers and <b>KPI tracking</b> to evaluate project cost performance and return on implementation investment.'],
+  g:['SAP','Excel','KPI Tracking','Project Reporting']}
+];
+document.getElementById('tl').innerHTML=JOBS.map(j=>`
+  <div class="job">
+    <div class="jhead">
+      <div><h3>${j.t}</h3><div class="co">${j.c}</div></div>
+      <div class="jdate">${j.d}<span class="caret">▾</span></div>
+    </div>
+    <div class="jbody">
+      <ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <div class="jtags">${j.g.map(x=>`<span class="jtag">${x}</span>`).join('')}</div>
+    </div>
+  </div>`).join('');
+document.querySelectorAll('.job').forEach((job,i)=>{
+  const body=job.querySelector('.jbody');
+  job.querySelector('.jhead').onclick=()=>{
+    const open=job.classList.toggle('open');
+    body.style.maxHeight=open?body.scrollHeight+'px':'0px';
+  };
+  if(i===0){job.classList.add('open');setTimeout(()=>body.style.maxHeight=body.scrollHeight+'px',350);}
+});
+
+/* ================= skills ================= */
+const SKILLS=[
+ {n:'Budgeting & Forecasting',v:95,c:'Finance',k:P.pinkD},
+ {n:'Variance Analysis',v:93,c:'Finance',k:P.pinkD},
+ {n:'P&L / Income Statement Analysis',v:90,c:'Finance',k:P.pinkD},
+ {n:'Balance Sheet Reporting',v:82,c:'Finance',k:P.pinkD},
+ {n:'ROI / Capital Investment Modeling',v:86,c:'Finance',k:P.pinkD},
+ {n:'Month-End Close Support',v:84,c:'Finance',k:P.pinkD},
+ {n:'Cloud Cost Allocation (FinOps)',v:94,c:'FinOps',k:P.blueD},
+ {n:'Chargeback & Showback',v:88,c:'FinOps',k:P.blueD},
+ {n:'AWS Cost Explorer',v:87,c:'FinOps',k:P.blueD},
+ {n:'ARR / MRR & Bookings',v:91,c:'RevOps',k:P.mintD},
+ {n:'Net Revenue Retention',v:88,c:'RevOps',k:P.mintD},
+ {n:'Pipeline & Sales Forecasting',v:86,c:'RevOps',k:P.mintD},
+ {n:'Quote-to-Cash Reporting',v:83,c:'RevOps',k:P.mintD},
+ {n:'Advanced Excel & Financial Models',v:96,c:'Tools',k:P.lilacD},
+ {n:'SQL (PostgreSQL, MySQL)',v:92,c:'Tools',k:P.lilacD},
+ {n:'Python (Pandas, NumPy)',v:89,c:'Tools',k:P.lilacD},
+ {n:'Tableau / Power BI',v:90,c:'Tools',k:P.lilacD},
+ {n:'SAP & Salesforce CRM',v:85,c:'Tools',k:P.lilacD}
+];
+const cats=['All',...new Set(SKILLS.map(s=>s.c))];
+document.getElementById('filters').innerHTML=cats.map((c,i)=>
+  `<button class="tab ${i===0?'on':''}" data-f="${c}">${c}</button>`).join('');
+document.getElementById('sgrid').innerHTML=SKILLS.map(s=>`
+  <div class="sk" data-c="${s.c}">
+    <div class="top"><span>${s.n}</span><span>${s.c}</span></div>
+    <div class="bar"><div class="fill" data-v="${s.v}" style="background:${s.k}"></div></div>
+  </div>`).join('');
+const fio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.style.width=e.target.dataset.v+'%';fio.unobserve(e.target);}
+}),{threshold:.4});
+document.querySelectorAll('.fill').forEach(f=>fio.observe(f));
+document.querySelectorAll('#filters .tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#filters .tab').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  const f=b.dataset.f;
+  document.querySelectorAll('.sk').forEach(s=>{
+    const show=f==='All'||s.dataset.c===f;
+    s.classList.toggle('hide',!show);
+    if(show){const fl=s.querySelector('.fill');fl.style.width='0';setTimeout(()=>fl.style.width=fl.dataset.v+'%',60);}
+  });
+});
+</script>
+</body>
+</html>
